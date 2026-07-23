@@ -1,0 +1,130 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-title>
+      <div class="header-title">
+        <span class="greeting">Hola, {{ currentUser?.name || 'Usuario' }} 👋</span>
+        <span class="subtitle">Mis Tareas</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="syncNow()" [disabled]="isSyncing || !isOnline">
+        <ion-icon slot="icon-only" [name]="isSyncing ? 'sync' : 'cloud-upload-outline'"
+          [class.spin]="isSyncing"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="tasks-content">
+
+  <!-- Banner offline -->
+  <div class="offline-banner" *ngIf="!isOnline">
+    <ion-icon name="cloud-offline-outline"></ion-icon>
+    <span>Modo sin conexión · Los cambios se sincronizarán al reconectar</span>
+  </div>
+
+  <!-- Banner sync pendiente -->
+  <div class="sync-banner" *ngIf="pendingCount > 0 && isOnline">
+    <ion-icon name="time-outline"></ion-icon>
+    <span>{{ pendingCount }} tarea{{ pendingCount > 1 ? 's' : '' }} pendiente{{ pendingCount > 1 ? 's' : '' }} de sync</span>
+    <ion-button fill="clear" size="small" (click)="syncNow()">Sincronizar</ion-button>
+  </div>
+
+  <!-- Stats cards -->
+  <div class="stats-row" *ngIf="tasks.length > 0">
+    <div class="stat-card total">
+      <ion-icon name="list-outline"></ion-icon>
+      <span class="stat-num">{{ tasks.length }}</span>
+      <span class="stat-lbl">Total</span>
+    </div>
+    <div class="stat-card done">
+      <ion-icon name="checkmark-circle-outline"></ion-icon>
+      <span class="stat-num">{{ completedCount }}</span>
+      <span class="stat-lbl">Completadas</span>
+    </div>
+    <div class="stat-card pending-stat">
+      <ion-icon name="ellipse-outline"></ion-icon>
+      <span class="stat-num">{{ tasks.length - completedCount }}</span>
+      <span class="stat-lbl">Pendientes</span>
+    </div>
+  </div>
+
+  <!-- Barra de progreso -->
+  <div class="progress-wrap" *ngIf="tasks.length > 0">
+    <div class="progress-header">
+      <span>Progreso general</span>
+      <span class="progress-pct">{{ progress }}%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" [style.width.%]="progress"></div>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filter-row">
+    <button class="filter-btn" [class.active]="filter === 'all'"     (click)="filter = 'all'">Todas</button>
+    <button class="filter-btn" [class.active]="filter === 'pending'" (click)="filter = 'pending'">Pendientes sync</button>
+  </div>
+
+  <!-- Lista de tareas -->
+  <div class="task-list" *ngIf="filteredTasks.length > 0">
+    <ion-item-sliding *ngFor="let task of filteredTasks">
+
+      <ion-item class="task-card" [class.task-done]="task.completed" lines="none">
+        <div class="task-check" slot="start" (click)="toggleComplete(task)">
+          <div class="check-circle" [class.checked]="task.completed">
+            <ion-icon name="checkmark" *ngIf="task.completed"></ion-icon>
+          </div>
+        </div>
+
+        <ion-label class="task-body">
+          <h2 [class.strikethrough]="task.completed">{{ task.title }}</h2>
+          <p *ngIf="task.description">{{ task.description }}</p>
+          <div class="task-footer">
+            <span class="sync-badge synced"   *ngIf="task.synced">
+              <ion-icon name="cloud-done-outline"></ion-icon> Sync
+            </span>
+            <span class="sync-badge unsynced" *ngIf="!task.synced">
+              <ion-icon name="time-outline"></ion-icon> Pendiente
+            </span>
+            <span class="date" *ngIf="task.created_at">
+              {{ task.created_at | date:'dd/MM/yy' }}
+            </span>
+          </div>
+        </ion-label>
+
+        <ion-button fill="clear" slot="end" class="edit-btn" (click)="openEditModal(task)">
+          <ion-icon slot="icon-only" name="pencil-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="confirmDelete(task)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </div>
+
+  <!-- Estado vacío -->
+  <div class="empty-state" *ngIf="filteredTasks.length === 0">
+    <div class="empty-icon">
+      <ion-icon name="clipboard-outline"></ion-icon>
+    </div>
+    <h3>Sin tareas</h3>
+    <p *ngIf="filter === 'all'">Toca <strong>+</strong> para crear tu primera tarea</p>
+    <p *ngIf="filter === 'pending'">No hay tareas pendientes de sincronizar</p>
+  </div>
+
+  <!-- FAB -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="openCreateModal()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

@@ -1,0 +1,311 @@
+.tasks-content {
+  --background: #f0f7f1;
+}
+
+// ── Header ────────────────────────────────────────────────────────────────────
+.header-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+
+  .greeting {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .subtitle {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 400;
+  }
+}
+
+// ── Banners ───────────────────────────────────────────────────────────────────
+.offline-banner, .sync-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 600;
+
+  ion-icon { font-size: 16px; flex-shrink: 0; }
+  span { flex: 1; }
+}
+
+.offline-banner {
+  background: #fff3e0;
+  color: #e65100;
+  border-bottom: 1px solid #ffe0b2;
+}
+
+.sync-banner {
+  background: #fffde7;
+  color: #f57f17;
+  border-bottom: 1px solid #fff9c4;
+
+  ion-button { --color: #f57f17; font-size: 12px; height: 28px; }
+}
+
+// ── Stats ─────────────────────────────────────────────────────────────────────
+.stats-row {
+  display: flex;
+  gap: 10px;
+  padding: 16px 16px 0;
+}
+
+.stat-card {
+  flex: 1;
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+
+  ion-icon { font-size: 20px; margin-bottom: 2px; }
+
+  .stat-num {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .stat-lbl {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    opacity: 0.8;
+  }
+
+  &.total {
+    background: #e8f5e9;
+    color: #1a5c2a;
+    ion-icon { color: #2d8a3e; }
+  }
+  &.done {
+    background: #1a5c2a;
+    color: #fff;
+    ion-icon { color: #5cb85c; }
+  }
+  &.pending-stat {
+    background: #fff8e1;
+    color: #e65100;
+    ion-icon { color: #fb8c00; }
+  }
+}
+
+// ── Progreso ──────────────────────────────────────────────────────────────────
+.progress-wrap {
+  margin: 14px 16px 0;
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 8px rgba(26,92,42,0.07);
+  user-select: none;
+  -webkit-user-select: none;
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+
+    .progress-pct { color: #1a5c2a; font-weight: 800; }
+  }
+
+  .progress-track {
+    height: 8px;
+    background: #e8f5e9;
+    border-radius: 8px;
+    overflow: hidden;
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2d8a3e, #5cb85c);
+      border-radius: 8px;
+      transition: width 0.5s ease;
+    }
+  }
+}
+
+// ── Filtros ───────────────────────────────────────────────────────────────────
+.filter-row {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px 6px;
+  user-select: none;
+  -webkit-user-select: none;
+
+  .filter-btn {
+    flex: 1;
+    padding: 7px 4px;
+    border-radius: 20px;
+    border: 1.5px solid #c8e6c9;
+    background: #fff;
+    color: #555;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &.active {
+      background: #1a5c2a;
+      border-color: #1a5c2a;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(26,92,42,0.25);
+    }
+  }
+}
+
+// ── Tarjetas de tarea ─────────────────────────────────────────────────────────
+.task-list {
+  padding: 8px 16px 100px;
+}
+
+ion-item-sliding {
+  margin-bottom: 10px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(26,92,42,0.08);
+}
+
+.task-card {
+  --background: #ffffff;
+  --padding-start: 12px;
+  --padding-end: 4px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  --border-radius: 14px;
+  --inner-border-width: 0;
+  transition: opacity 0.3s;
+
+  &.task-done { --background: #f9fdf9; }
+}
+
+.task-check {
+  display: flex;
+  align-items: center;
+  padding-right: 10px;
+
+  .check-circle {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #c8e6c9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+
+    ion-icon { font-size: 14px; color: #fff; }
+
+    &.checked {
+      background: #2d8a3e;
+      border-color: #2d8a3e;
+    }
+  }
+}
+
+.task-body {
+  h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 3px;
+    white-space: normal;
+    transition: all 0.2s;
+
+    &.strikethrough {
+      text-decoration: line-through;
+      color: #aaa;
+    }
+  }
+
+  p {
+    font-size: 13px;
+    color: #777;
+    margin: 0 0 6px;
+    white-space: normal;
+  }
+
+  .task-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+}
+
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+
+  ion-icon { font-size: 11px; }
+
+  &.synced   { background: #e8f5e9; color: #2d8a3e; }
+  &.unsynced { background: #fff8e1; color: #f57f17; }
+}
+
+.date {
+  font-size: 10px;
+  color: #bbb;
+}
+
+.edit-btn {
+  --color: #2d8a3e;
+  --padding-start: 4px;
+  --padding-end: 4px;
+}
+
+// ── Estado vacío ──────────────────────────────────────────────────────────────
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 32px;
+
+  .empty-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #e8f5e9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+
+    ion-icon { font-size: 40px; color: #2d8a3e; }
+  }
+
+  h3 { color: #1a5c2a; font-weight: 700; margin: 0 0 8px; }
+  p  { color: #888; font-size: 14px; margin: 0; text-align: center; }
+}
+
+// ── FAB ───────────────────────────────────────────────────────────────────────
+ion-fab-button {
+  --background: #1a5c2a;
+  --background-activated: #174f24;
+  --box-shadow: 0 4px 16px rgba(26,92,42,0.4);
+}
+
+// ── Animación sync ────────────────────────────────────────────────────────────
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.spin { animation: spin 1s linear infinite; }

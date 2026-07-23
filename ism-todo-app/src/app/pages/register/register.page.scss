@@ -1,0 +1,303 @@
+.register-content {
+  --background: #f0f7f1;
+}
+
+// ── Hero ──────────────────────────────────────────────────────────────────────
+.reg-hero {
+  background: linear-gradient(145deg, #1a5c2a 0%, #2d8a3e 60%, #3da34f 100%);
+  padding: 28px 24px 52px;
+  text-align: center;
+  clip-path: ellipse(110% 100% at 50% 0%);
+  cursor: default;
+  user-select: none;
+
+  .hero-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+
+    ion-icon {
+      font-size: 36px;
+      color: #fff;
+    }
+  }
+
+  h2 {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  p {
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    margin: 0;
+  }
+}
+
+// ── Stepper ───────────────────────────────────────────────────────────────────
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -24px 24px 0;
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 16px rgba(26,92,42,0.12);
+  position: relative;
+  z-index: 10;
+  cursor: default;
+  user-select: none;
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    .step-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e8f5e9;
+      border: 2px solid #c8e6c9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #aaa;
+      transition: all 0.3s ease;
+    }
+
+    .step-label {
+      font-size: 10px;
+      color: #aaa;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.3s;
+    }
+
+    &.active {
+      .step-circle {
+        background: #1a5c2a;
+        border-color: #1a5c2a;
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(26,92,42,0.35);
+      }
+      .step-label { color: #1a5c2a; }
+    }
+
+    &.done {
+      .step-circle {
+        background: #5cb85c;
+        border-color: #5cb85c;
+        color: #fff;
+      }
+      .step-label { color: #2d8a3e; }
+    }
+  }
+
+  .step-line {
+    flex: 1;
+    height: 2px;
+    background: #e0e0e0;
+    margin: 0 6px;
+    margin-bottom: 18px;
+    border-radius: 2px;
+    transition: background 0.3s;
+
+    &.done { background: #5cb85c; }
+  }
+}
+
+// ── Card de paso ──────────────────────────────────────────────────────────────
+.step-card {
+  background: #fff;
+  border-radius: 16px;
+  margin: 16px 16px 0;
+  padding: 20px 16px 24px;
+  box-shadow: 0 2px 12px rgba(26,92,42,0.08);
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a5c2a;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e8f5e9;
+
+    ion-icon { font-size: 20px; color: #2d8a3e; }
+  }
+}
+
+// ── Campos ────────────────────────────────────────────────────────────────────
+.field-group {
+  margin-bottom: 14px;
+
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+
+    span { color: #e53935; }
+  }
+
+  .input-wrap {
+    display: flex;
+    align-items: center;
+    background: #f8fdf8;
+    border: 1.5px solid #c8e6c9;
+    border-radius: 10px;
+    padding: 4px 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus-within {
+      border-color: #1a5c2a;
+      box-shadow: 0 0 0 3px rgba(26,92,42,0.1);
+    }
+
+    &.error {
+      border-color: #e53935;
+      background: #fff8f8;
+      &:focus-within { box-shadow: 0 0 0 3px rgba(229,57,53,0.1); }
+    }
+
+    .input-icon {
+      font-size: 18px;
+      color: #2d8a3e;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
+    ion-input {
+      --padding-top: 10px;
+      --padding-bottom: 10px;
+      --padding-start: 0;
+      font-size: 15px;
+      flex: 1;
+    }
+
+    ion-select {
+      flex: 1;
+      --padding-top: 10px;
+      --padding-bottom: 10px;
+      --padding-start: 0;
+      --padding-end: 0;
+      font-size: 15px;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .eye-btn {
+      --padding-start: 4px;
+      --padding-end: 0;
+      height: 36px;
+      color: #888;
+    }
+  }
+
+  .err-msg {
+    font-size: 11px;
+    color: #e53935;
+    margin-top: 4px;
+    padding-left: 4px;
+    display: block;
+  }
+}
+
+// ── Barra de fortaleza ────────────────────────────────────────────────────────
+.strength-bar {
+  height: 4px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+
+  .bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s, background 0.3s;
+
+    &.weak   { width: 33%; background: #e53935; }
+    &.medium { width: 66%; background: #fb8c00; }
+    &.strong { width: 100%; background: #2d8a3e; }
+  }
+}
+
+.strength-label {
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 2px;
+  padding-left: 4px;
+  display: block;
+
+  &.weak   { color: #e53935; }
+  &.medium { color: #fb8c00; }
+  &.strong { color: #2d8a3e; }
+}
+
+// ── Botones ───────────────────────────────────────────────────────────────────
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  align-items: stretch;
+
+  .flex-1 { flex: 1; }
+}
+
+.next-btn {
+  --background: #1a5c2a;
+  --background-activated: #174f24;
+  --border-radius: 10px;
+  font-weight: 600;
+  height: 48px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.back-btn {
+  --border-radius: 10px;
+  --color: #1a5c2a;
+  --border-color: #1a5c2a;
+  height: 48px;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+// Dentro de btn-row el next-btn no necesita margin-top
+.btn-row .next-btn {
+  margin-top: 0;
+  height: 48px;
+}
+
+.login-link {
+  --color: #2d8a3e;
+  display: block;
+  text-align: center;
+  margin: 12px 16px 32px;
+  font-size: 14px;
+}
+
+.section-label, .card-title {
+  cursor: default;
+  user-select: none;
+}

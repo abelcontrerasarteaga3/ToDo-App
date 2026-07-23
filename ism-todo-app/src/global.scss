@@ -1,0 +1,54 @@
+/* Ionic global styles */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* ISM Brand Colors */
+:root {
+  --ion-color-primary:         #1a5c2a;
+  --ion-color-primary-rgb:     26,92,42;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade:   #174f24;
+  --ion-color-primary-tint:    #316c3f;
+
+  --ion-color-secondary:       #2d8a3e;
+  --ion-color-secondary-rgb:   45,138,62;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-shade: #277a36;
+  --ion-color-secondary-tint:  #429651;
+
+  --ism-green-dark:  #1a5c2a;
+  --ism-green-mid:   #2d8a3e;
+  --ism-green-light: #5cb85c;
+}
+
+.logo-container {
+  text-align: center;
+  padding: 40px 0 24px;
+
+  ion-icon { color: var(--ism-green-mid); }
+  h2 { font-weight: 700; color: var(--ism-green-dark); margin: 8px 0 4px; }
+  p  { color: var(--ion-color-medium); margin: 0; }
+}
+
+ion-fab-button {
+  --background: var(--ism-green-mid);
+  --background-activated: var(--ism-green-dark);
+}
+
+ion-badge[color="warning"] {
+  font-size: 10px;
+}
+
+// Modal bottom sheet
+.task-modal {
+  --border-radius: 24px 24px 0 0;
+  --box-shadow: 0 -4px 24px rgba(26,92,42,0.15);
+}

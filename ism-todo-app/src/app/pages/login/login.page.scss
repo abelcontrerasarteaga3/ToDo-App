@@ -1,0 +1,58 @@
+.login-content {
+  --background: #f4f9f5;
+}
+
+.login-hero {
+  background: linear-gradient(160deg, #1a5c2a 0%, #2d8a3e 100%);
+  padding: 52px 24px 40px;
+  text-align: center;
+  clip-path: ellipse(100% 85% at 50% 0%);
+
+  .hero-icon {
+    font-size: 64px;
+    color: #5cb85c;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+
+  p {
+    color: rgba(255,255,255,0.75);
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
+.login-card {
+  background: #ffffff;
+  border-radius: 16px;
+  margin: -20px 16px 0;
+  padding: 24px 16px 16px;
+  box-shadow: 0 4px 20px rgba(26,92,42,0.12);
+
+  ion-item {
+    --border-color: #2d8a3e;
+    --highlight-color-focused: #1a5c2a;
+    margin-bottom: 4px;
+  }
+
+  .submit-btn {
+    --background: #1a5c2a;
+    --background-activated: #174f24;
+    --border-radius: 8px;
+    margin-top: 20px;
+    font-weight: 600;
+  }
+
+  .register-link {
+    --color: #2d8a3e;
+    margin-top: 4px;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,189 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nueva Cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="register-content" [formGroup]="form">
+
+  <!-- Hero -->
+  <div class="reg-hero">
+    <div class="hero-avatar">
+      <ion-icon name="person-add-outline"></ion-icon>
+    </div>
+    <h2>Únete a ISM</h2>
+    <p>Industrias San Miguel · Gestión de Tareas</p>
+  </div>
+
+  <!-- Stepper indicador -->
+  <div class="stepper">
+    <div class="step" [class.active]="step >= 1" [class.done]="step > 1">
+      <div class="step-circle">
+        <ion-icon *ngIf="step > 1" name="checkmark"></ion-icon>
+        <span *ngIf="step <= 1">1</span>
+      </div>
+      <span class="step-label">Personal</span>
+    </div>
+    <div class="step-line" [class.done]="step > 1"></div>
+    <div class="step" [class.active]="step >= 2" [class.done]="step > 2">
+      <div class="step-circle">
+        <ion-icon *ngIf="step > 2" name="checkmark"></ion-icon>
+        <span *ngIf="step <= 2">2</span>
+      </div>
+      <span class="step-label">Laboral</span>
+    </div>
+    <div class="step-line" [class.done]="step > 2"></div>
+    <div class="step" [class.active]="step >= 3">
+      <div class="step-circle"><span>3</span></div>
+      <span class="step-label">Seguridad</span>
+    </div>
+  </div>
+
+  <!-- ── PASO 1: Datos personales ── -->
+  <div class="step-card" *ngIf="step === 1">
+    <div class="card-title">
+      <ion-icon name="person-outline"></ion-icon>
+      Datos Personales
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Nombre <span>*</span></label>
+      <div class="input-wrap" [class.error]="touched('name')">
+        <ion-icon name="person-outline" class="input-icon"></ion-icon>
+        <ion-input formControlName="name" type="text" placeholder="Tu nombre" autocomplete="given-name"></ion-input>
+      </div>
+      <span class="err-msg" *ngIf="touched('name')">Mínimo 2 caracteres</span>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Apellido <span>*</span></label>
+      <div class="input-wrap" [class.error]="touched('last_name')">
+        <ion-icon name="person-outline" class="input-icon"></ion-icon>
+        <ion-input formControlName="last_name" type="text" placeholder="Tu apellido" autocomplete="family-name"></ion-input>
+      </div>
+      <span class="err-msg" *ngIf="touched('last_name')">Mínimo 2 caracteres</span>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Correo corporativo <span>*</span></label>
+      <div class="input-wrap" [class.error]="touched('email')">
+        <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+        <ion-input formControlName="email" type="email" placeholder="correo@ism.com" autocomplete="email"></ion-input>
+      </div>
+      <span class="err-msg" *ngIf="touched('email')">Ingresa un correo válido</span>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Teléfono</label>
+      <div class="input-wrap">
+        <ion-icon name="call-outline" class="input-icon"></ion-icon>
+        <ion-input formControlName="phone" type="tel" placeholder="+51 999 999 999" autocomplete="tel"></ion-input>
+      </div>
+    </div>
+
+    <ion-button expand="block" class="next-btn" (click)="nextStep()">
+      Continuar <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- ── PASO 2: Datos laborales ── -->
+  <div class="step-card" *ngIf="step === 2">
+    <div class="card-title">
+      <ion-icon name="business-outline"></ion-icon>
+      Información Laboral
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Área / Departamento <span>*</span></label>
+      <div class="input-wrap select-wrap" [class.error]="touched('department')" style="justify-content: space-between;">
+        <ion-icon name="business-outline" class="input-icon"></ion-icon>
+        <ion-select formControlName="department" placeholder="Selecciona tu área"
+          interface="action-sheet" cancelText="Cancelar">
+          <ion-select-option *ngFor="let d of departments" [value]="d">{{ d }}</ion-select-option>
+        </ion-select>
+      </div>
+      <span class="err-msg" *ngIf="touched('department')">Selecciona tu área</span>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Cargo <span>*</span></label>
+      <div class="input-wrap" [class.error]="touched('position')">
+        <ion-icon name="briefcase-outline" class="input-icon"></ion-icon>
+        <ion-input formControlName="position" type="text" placeholder="Ej: Analista de Operaciones"></ion-input>
+      </div>
+      <span class="err-msg" *ngIf="touched('position')">Ingresa tu cargo</span>
+    </div>
+
+    <div class="btn-row">
+      <ion-button fill="outline" class="back-btn" (click)="step = 1" style="margin: 0; height: 48px;">
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon> Atrás
+      </ion-button>
+      <ion-button class="next-btn flex-1" (click)="nextStep()" style="margin: 0; height: 48px;">
+        Continuar <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- ── PASO 3: Seguridad ── -->
+  <div class="step-card" *ngIf="step === 3" [formGroup]="pwGroup">
+    <div class="card-title">
+      <ion-icon name="shield-checkmark-outline"></ion-icon>
+      Seguridad
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Contraseña <span>*</span></label>
+      <div class="input-wrap" [class.error]="pwGroup.get('password')?.invalid && pwGroup.get('password')?.touched">
+        <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+        <ion-input [type]="showPassword ? 'text' : 'password'" formControlName="password"
+          placeholder="Mínimo 8 caracteres"></ion-input>
+        <ion-button fill="clear" class="eye-btn" (click)="showPassword = !showPassword" tabindex="-1">
+          <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" slot="icon-only"></ion-icon>
+        </ion-button>
+      </div>
+
+      <!-- Indicador de fortaleza -->
+      <div class="strength-bar" *ngIf="pwGroup.get('password')?.value">
+        <div class="bar" [class]="strengthClass"></div>
+      </div>
+      <span class="strength-label" *ngIf="pwGroup.get('password')?.value" [class]="strengthClass">
+        {{ strengthLabel }}
+      </span>
+      <span class="err-msg" *ngIf="pwGroup.get('password')?.invalid && pwGroup.get('password')?.touched">
+        Mínimo 8 caracteres
+      </span>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Confirmar contraseña <span>*</span></label>
+      <div class="input-wrap" [class.error]="pwGroup.get('confirm')?.touched && pwGroup.hasError('mismatch')">
+        <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+        <ion-input [type]="showConfirm ? 'text' : 'password'" formControlName="confirm"
+          placeholder="Repite tu contraseña"></ion-input>
+        <ion-button fill="clear" class="eye-btn" (click)="showConfirm = !showConfirm" tabindex="-1">
+          <ion-icon [name]="showConfirm ? 'eye-off-outline' : 'eye-outline'" slot="icon-only"></ion-icon>
+        </ion-button>
+      </div>
+      <span class="err-msg" *ngIf="pwGroup.get('confirm')?.touched && pwGroup.hasError('mismatch')">
+        Las contraseñas no coinciden
+      </span>
+    </div>
+
+    <div class="btn-row">
+      <ion-button fill="outline" class="back-btn" (click)="step = 2" style="margin: 0; height: 48px;">
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon> Atrás
+      </ion-button>
+      <ion-button class="next-btn flex-1" (click)="submit()" [disabled]="form.invalid" style="margin: 0; height: 48px;">
+        <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon> Crear Cuenta
+      </ion-button>
+    </div>
+  </div>
+
+  <ion-button expand="block" fill="clear" routerLink="/login" class="login-link">
+    ¿Ya tienes cuenta? <strong>&nbsp;Inicia sesión</strong>
+  </ion-button>
+
+</ion-content>
