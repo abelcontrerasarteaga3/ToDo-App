@@ -173,7 +173,7 @@ adb install android/app/release/app-release.apk
 | API URL | `http://localhost:8000/api` | `https://tu-dominio.com/api` |
 | Código minificado | No | Sí |
 | Firma | Automática (debug key) | Manual (tu keystore) |
-| Archivo generado | `app-debug.apk` | `app-release.apk` / `app-release.aab` |
+| Archivo generado | `app-release.apk` | `app-release.apk` / `app-release.aab` |
 | Google Play | No permitido | Requerido |
 
 ---
