@@ -154,12 +154,27 @@
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    .badge {
+      background: #e53935;
+      color: #fff;
+      border-radius: 10px;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 800;
+    }
 
     &.active {
       background: #1a5c2a;
       border-color: #1a5c2a;
       color: #fff;
       box-shadow: 0 2px 8px rgba(26,92,42,0.25);
+
+      .badge { background: rgba(255,255,255,0.3); }
     }
   }
 }
@@ -264,8 +279,20 @@ ion-item-sliding {
   color: #bbb;
 }
 
+.action-btns {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
 .edit-btn {
   --color: #2d8a3e;
+  --padding-start: 4px;
+  --padding-end: 4px;
+}
+
+.delete-btn {
+  --color: #e53935;
   --padding-start: 4px;
   --padding-end: 4px;
 }

@@ -36,16 +36,15 @@ export class LoginPage {
 
     if (result.success) {
       this.router.navigate(['/tasks']);
-    } else if (result.offline) {
-      // Backend no disponible → entró con usuario demo
+    } else if ('offline' in result && result.offline) {
       const t = await this.toast.create({
-        message: '⚠️ Servidor no disponible. Entrando en modo sin conexión con usuario demo.',
-        duration: 3500, color: 'warning', position: 'top'
+        message: '📴 Sin conexión. Entrando con cuenta local.',
+        duration: 3000, color: 'warning', position: 'top'
       });
-      t.present();
+      await t.present();
       this.router.navigate(['/tasks']);
     } else {
-      this.showToast('Credenciales incorrectas');
+      this.showToast('Usuario no encontrado o contraseña incorrecta. ¿No tienes cuenta? Regístrate.');
     }
   }
 

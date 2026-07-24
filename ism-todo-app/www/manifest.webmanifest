@@ -1,0 +1,9 @@
+{
+  "name": "ISM Todo - Industrias San Miguel",
+  "short_name": "ISM Todo",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f9f5",
+  "theme_color": "#1a5c2a",
+  "icons": []
+}

@@ -56,11 +56,10 @@ export class TasksPage implements OnInit, OnDestroy {
     return this.tasks;
   }
 
-  get completedCount(): number { return this.tasks.filter(t => t.completed).length; }
-  get pendingCount():   number { return this.tasks.filter(t => !t.synced).length; }
-  get progress():       number {
-    return this.tasks.length ? Math.round((this.completedCount / this.tasks.length) * 100) : 0;
-  }
+  get completedCount(): number    { return this.tasks.filter(t => t.completed).length; }
+  get notCompletedCount(): number  { return this.tasks.filter(t => !t.completed).length; }
+  get pendingCount(): number       { return this.tasks.filter(t => !t.synced).length; }
+  get progress(): number           { return this.tasks.length ? Math.round((this.completedCount / this.tasks.length) * 100) : 0; }
 
   async syncNow() {
     if (!this.isOnline) {

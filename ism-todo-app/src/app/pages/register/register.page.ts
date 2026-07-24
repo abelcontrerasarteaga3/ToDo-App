@@ -84,18 +84,28 @@ export class RegisterPage {
     const loader = await this.loading.create({ message: 'Creando cuenta...' });
     await loader.present();
     const { name, last_name, email, phone, department, position, passwords } = this.form.value;
-    this.auth.register(name, email, passwords.password, { last_name, phone, department, position }).subscribe({
-      next: async () => {
-        await loader.dismiss();
-        const t = await this.toast.create({ message: '¡Cuenta creada! Inicia sesión.', duration: 2500, color: 'success', position: 'top' });
-        t.present();
-        this.router.navigate(['/login']);
-      },
-      error: async (e) => {
-        await loader.dismiss();
-        const t = await this.toast.create({ message: e.error?.error ?? 'Error al registrar', duration: 2500, color: 'danger', position: 'top' });
-        t.present();
-      }
-    });
+
+    const result = await this.auth.registerWithFallback(
+      name, email, passwords.password,
+      { last_name: last_name ?? '', phone: phone ?? '', department, position }
+    );
+    await loader.dismiss();
+
+    if (result.success) {
+      const t = await this.toast.create({ message: '¡Cuenta creada! Inicia sesión.', duration: 2500, color: 'success', position: 'top' });
+      await t.present();
+      this.router.navigate(['/login']);
+    } else if ('offline' in result && result.offline) {
+      const t = await this.toast.create({
+        message: '📴 Sin conexión. Cuenta guardada localmente, se sincronizará al reconectar.',
+        duration: 3500, color: 'warning', position: 'top'
+      });
+      await t.present();
+      this.router.navigate(['/login']);
+    } else {
+      const msg = 'error' in result ? result.error : 'Error al registrar';
+      const t = await this.toast.create({ message: msg, duration: 2500, color: 'danger', position: 'top' });
+      await t.present();
+    }
   }
 }

@@ -4,6 +4,7 @@ import { Network } from '@capacitor/network';
 import { BehaviorSubject, firstValueFrom } from 'rxjs';
 import { Task } from '../models/task.model';
 import { SqliteService } from './sqlite.service';
+import { AuthService } from './auth.service';
 import { environment } from '../../../environments/environment';
 
 export interface SyncResult {
@@ -16,19 +17,25 @@ export interface SyncResult {
 export class TaskService {
   private tasks$ = new BehaviorSubject<Task[]>([]);
   tasks = this.tasks$.asObservable();
-
   private syncing = false;
 
-  constructor(private http: HttpClient, private sqlite: SqliteService) {
+  constructor(
+    private http: HttpClient,
+    private sqlite: SqliteService,
+    private auth: AuthService
+  ) {
     Network.addListener('networkStatusChange', async s => {
       if (s.connected) await this.syncPendingTasks();
     });
   }
 
+  private get userEmail(): string {
+    return this.auth.getCurrentUserEmail();
+  }
+
   // ── Carga inicial ──────────────────────────────────────────────────────────
 
   async loadTasks(): Promise<void> {
-    // Siempre mostrar local primero (UX inmediata)
     await this.pushFromLocal();
 
     const { connected } = await Network.getStatus();
@@ -37,14 +44,11 @@ export class TaskService {
         const serverTasks = await firstValueFrom(
           this.http.get<Task[]>(`${environment.apiUrl}/tasks`)
         );
-        // Merge: actualizar local con datos del servidor sin pisar cambios pendientes
         for (const t of serverTasks) {
-          await this.sqlite.upsertFromServer(t);
+          await this.sqlite.upsertFromServer(t, this.userEmail);
         }
         await this.pushFromLocal();
-      } catch {
-        // Sin red o error: ya mostramos local
-      }
+      } catch { }
     }
   }
 
@@ -58,12 +62,12 @@ export class TaskService {
         const saved = await firstValueFrom(
           this.http.post<Task>(`${environment.apiUrl}/tasks`, { title, description })
         );
-        await this.sqlite.insertTask({ ...saved, synced: true });
+        await this.sqlite.insertTask({ ...saved, user_email: this.userEmail, synced: true });
       } catch {
-        await this.sqlite.insertTask({ title, description, completed: false, synced: false });
+        await this.sqlite.insertTask({ title, description, user_email: this.userEmail, completed: false, synced: false });
       }
     } else {
-      await this.sqlite.insertTask({ title, description, completed: false, synced: false });
+      await this.sqlite.insertTask({ title, description, user_email: this.userEmail, completed: false, synced: false });
     }
     await this.pushFromLocal();
   }
@@ -87,25 +91,16 @@ export class TaskService {
   }
 
   async deleteTask(task: Task): Promise<void> {
-    const { connected } = await Network.getStatus();
+    await this.sqlite.softDeleteTask(task.local_id!);
 
+    const { connected } = await Network.getStatus();
     if (connected && task.id) {
       try {
         await firstValueFrom(
           this.http.delete(`${environment.apiUrl}/tasks/${task.id}`)
         );
         await this.sqlite.hardDeleteTask(task.local_id!);
-      } catch {
-        // Sin conexión al eliminar: marcar como eliminado localmente
-        await this.sqlite.softDeleteTask(task.local_id!);
-      }
-    } else {
-      // Sin id de servidor: eliminar directo (nunca se sincronizó)
-      if (task.id) {
-        await this.sqlite.softDeleteTask(task.local_id!);
-      } else {
-        await this.sqlite.hardDeleteTask(task.local_id!);
-      }
+      } catch { }
     }
     await this.pushFromLocal();
   }
@@ -118,10 +113,9 @@ export class TaskService {
     const result: SyncResult = { synced: 0, failed: 0, backendDown: false };
 
     try {
-      const unsynced = await this.sqlite.getUnsyncedTasks();
+      const unsynced = await this.sqlite.getUnsyncedTasks(this.userEmail);
       if (!unsynced.length) return result;
 
-      // Verificar si el backend responde antes de intentar sync
       try {
         await firstValueFrom(this.http.get(`${environment.apiUrl}/tasks`, { observe: 'response' }));
       } catch (e: any) {
@@ -133,6 +127,10 @@ export class TaskService {
       }
 
       for (const row of unsynced) {
+        if (row.deleted === 1 && !row.id) {
+          await this.sqlite.hardDeleteTask(row.local_id);
+          continue;
+        }
         try {
           if (row.deleted === 1 && row.id) {
             await firstValueFrom(this.http.delete(`${environment.apiUrl}/tasks/${row.id}`));
@@ -166,8 +164,8 @@ export class TaskService {
   // ── Helpers ────────────────────────────────────────────────────────────────
 
   private async pushFromLocal(): Promise<void> {
-    const rows = await this.sqlite.getAllTasks();
-    this.tasks$.next(rows.map(r => ({
+    const rows = await this.sqlite.getAllTasks(this.userEmail);
+    this.tasks$.next(rows.map((r: any) => ({
       local_id:    r.local_id,
       id:          r.id,
       title:       r.title,

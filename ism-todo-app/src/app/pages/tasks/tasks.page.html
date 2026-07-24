@@ -2,12 +2,12 @@
   <ion-toolbar color="primary">
     <ion-title>
       <div class="header-title">
-        <span class="greeting">Hola, {{ currentUser?.name || 'Usuario' }} 👋</span>
+        <span class="greeting">Hola, {{ currentUser?.name }} {{ currentUser?.last_name }} 👋</span>
         <span class="subtitle">Mis Tareas</span>
       </div>
     </ion-title>
     <ion-buttons slot="end">
-      <ion-button fill="clear" (click)="syncNow()" [disabled]="isSyncing || !isOnline">
+      <ion-button fill="clear" (click)="syncNow()" [disabled]="isSyncing">
         <ion-icon slot="icon-only" [name]="isSyncing ? 'sync' : 'cloud-upload-outline'"
           [class.spin]="isSyncing"></ion-icon>
       </ion-button>
@@ -47,7 +47,7 @@
     </div>
     <div class="stat-card pending-stat">
       <ion-icon name="ellipse-outline"></ion-icon>
-      <span class="stat-num">{{ tasks.length - completedCount }}</span>
+      <span class="stat-num">{{ notCompletedCount }}</span>
       <span class="stat-lbl">Pendientes</span>
     </div>
   </div>
@@ -66,7 +66,9 @@
   <!-- Filtros -->
   <div class="filter-row">
     <button class="filter-btn" [class.active]="filter === 'all'"     (click)="filter = 'all'">Todas</button>
-    <button class="filter-btn" [class.active]="filter === 'pending'" (click)="filter = 'pending'">Pendientes sync</button>
+    <button class="filter-btn" [class.active]="filter === 'pending'" (click)="filter = 'pending'">
+      Pendientes sync <span class="badge" *ngIf="pendingCount > 0">{{ pendingCount }}</span>
+    </button>
   </div>
 
   <!-- Lista de tareas -->
@@ -96,14 +98,20 @@
           </div>
         </ion-label>
 
-        <ion-button fill="clear" slot="end" class="edit-btn" (click)="openEditModal(task)">
-          <ion-icon slot="icon-only" name="pencil-outline"></ion-icon>
-        </ion-button>
+        <div slot="end" class="action-btns">
+          <ion-button fill="clear" class="edit-btn" (click)="openEditModal(task)">
+            <ion-icon slot="icon-only" name="pencil-outline"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" class="delete-btn" (click)="confirmDelete(task)">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
       </ion-item>
 
       <ion-item-options side="end">
-        <ion-item-option color="danger" (click)="confirmDelete(task)">
-          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        <ion-item-option color="danger" (click)="confirmDelete(task)" expandable>
+          <ion-icon slot="start" name="trash-outline"></ion-icon>
+          Eliminar
         </ion-item-option>
       </ion-item-options>
 
